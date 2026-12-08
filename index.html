@@ -1,570 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evan Henke</title>
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --cream: #f0ede3;
-    --paper: #e8e4d8;
-    --dark: #1a1814;
-    --rust: #b5401c;
-    --pixel: #2a6ead;
-    --pixel-bright: #4fa3e0;
-    --pixel-glow: rgba(79, 163, 224, 0.18);
-    --mustard: #d4a017;
-    --sage: #6a8c7e;
-    --navy: #0f1f35;
-    --tape: rgba(212, 160, 23, 0.35);
-    --scanline: rgba(0,0,0,0.025);
-  }
-
-  body {
-    background-color: var(--cream);
-    /* Paper texture base */
-    background-image:
-      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(0,0,0,0.03) 27px, rgba(0,0,0,0.03) 28px),
-      repeating-linear-gradient(90deg, transparent, transparent 27px, rgba(0,0,0,0.012) 27px, rgba(0,0,0,0.012) 28px);
-    font-family: 'Special Elite', serif;
-    color: var(--dark);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* SCANLINE + NOISE OVERLAY — early CRT/digital feel on paper */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      repeating-linear-gradient(
-        0deg,
-        var(--scanline) 0px,
-        var(--scanline) 1px,
-        transparent 1px,
-        transparent 4px
-      ),
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1000;
-    opacity: 0.7;
-  }
-
-  /* HEADER */
-  header {
-    position: relative;
-    padding: 3rem 2rem 2rem;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  /* Early internet "status bar" widget in top-right */
-  .header-widget {
-    position: absolute;
-    top: 2rem;
-    right: 2rem;
-    border: 2px solid var(--pixel);
-    background: var(--navy);
-    color: var(--pixel-bright);
-    font-family: 'VT323', monospace;
-    font-size: 13px;
-    line-height: 1.5;
-    padding: 0.4rem 0.6rem;
-    letter-spacing: 0.05em;
-    transform: rotate(1.5deg);
-  }
-
-  .header-widget::before {
-    content: '';
-    display: block;
-    background: var(--pixel);
-    margin: -0.4rem -0.6rem 0.3rem;
-    padding: 0.2rem 0.5rem;
-    font-size: 11px;
-    color: var(--navy);
-    letter-spacing: 0.12em;
-  }
-
-  .header-widget .widget-title {
-    display: block;
-    background: var(--pixel);
-    color: var(--navy);
-    margin: -0.4rem -0.6rem 0.3rem;
-    padding: 0.2rem 0.5rem;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    font-family: 'DM Mono', monospace;
-    text-transform: uppercase;
-  }
-
-  .header-widget .blink {
-    animation: blink 1.1s step-end infinite;
-  }
-
-  @keyframes blink { 50% { opacity: 0; } }
-
-  .site-label {
-    font-family: 'VT323', monospace;
-    font-size: 15px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--pixel);
-    margin-bottom: 0.75rem;
-    display: block;
-  }
-
-  h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3.5rem, 9vw, 7rem);
-    font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: -0.02em;
-    color: var(--dark);
-    position: relative;
-    display: inline-block;
-  }
-
-  h1 em {
-    font-style: italic;
-    color: var(--rust);
-  }
-
-  .subtitle-bar {
-    margin-top: 1.25rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .subtitle-bar .tag {
-    background: var(--navy);
-    color: var(--pixel-bright);
-    font-family: 'VT323', monospace;
-    font-size: 15px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 4px 12px;
-    border: 1px solid var(--pixel);
-  }
-
-  .subtitle-bar .location {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--sage);
-  }
-
-  .location::before {
-    content: '📍 ';
-    font-style: normal;
-  }
-
-  /* DIVIDER */
-  .divider {
-    border: none;
-    border-top: 2px solid var(--dark);
-    max-width: 900px;
-    margin: 0 auto 2rem;
-    position: relative;
-  }
-
-  .divider::after {
-    content: '✦';
-    position: absolute;
-    top: -0.65em;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--cream);
-    padding: 0 0.5rem;
-    font-size: 12px;
-    color: var(--rust);
-  }
-
-  /* MAIN COLLAGE LAYOUT */
-  main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 2rem 4rem;
-    position: relative;
-  }
-
-  /* ABOUT SECTION */
-  .about-section {
-    position: relative;
-    margin-bottom: 3rem;
-  }
-
-  .about-card {
-    background: var(--paper);
-    border: 1px solid rgba(0,0,0,0.15);
-    padding: 2rem 2.25rem;
-    position: relative;
-    transform: rotate(-0.4deg);
-    box-shadow: 3px 4px 0 rgba(0,0,0,0.08);
-  }
-
-  /* Tape effect top */
-  .about-card::before {
-    content: '';
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 28px;
-    background: var(--tape);
-    border: 1px solid rgba(212,160,23,0.4);
-  }
-
-  .section-label {
-    font-family: 'VT323', monospace;
-    font-size: 14px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--pixel);
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .section-label::after {
-    content: '';
-    flex: 1;
-    border-top: 1px dashed var(--pixel);
-    opacity: 0.4;
-  }
-
-  .about-card h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    color: var(--dark);
-  }
-
-  .about-card p {
-    font-size: 0.95rem;
-    line-height: 1.85;
-    color: #3a3328;
-    margin-bottom: 1rem;
-  }
-
-  .about-card p:last-child { margin-bottom: 0; }
-
-  .handwritten-note {
-    position: absolute;
-    right: -1.5rem;
-    bottom: 2rem;
-    transform: rotate(4deg);
-    background: #fff9c4;
-    border: 1px solid rgba(0,0,0,0.1);
-    padding: 0.75rem 1rem;
-    font-family: 'Special Elite', serif;
-    font-size: 0.75rem;
-    color: var(--navy);
-    max-width: 130px;
-    line-height: 1.5;
-    box-shadow: 2px 2px 0 rgba(0,0,0,0.08);
-    z-index: 10;
-  }
-
-  .handwritten-note::before {
-    content: '';
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 22px;
-    background: var(--tape);
-    border: 1px solid rgba(212,160,23,0.4);
-  }
-
-  /* BOTTOM ROW */
-  .bottom-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    align-items: start;
-    margin-top: 1rem;
-  }
-
-  /* CONTACT SECTION */
-  .contact-card {
-    background: var(--navy);
-    color: var(--cream);
-    padding: 1.75rem 2rem;
-    transform: rotate(0.6deg);
-    box-shadow: 3px 4px 0 rgba(0,0,0,0.18), 0 0 0 1px var(--pixel);
-    position: relative;
-    border: 1px solid var(--pixel);
-  }
-
-  .contact-card::before {
-    content: '';
-    position: absolute;
-    top: -14px;
-    left: 2rem;
-    width: 60px;
-    height: 26px;
-    background: var(--tape);
-    border: 1px solid rgba(212,160,23,0.4);
-  }
-
-  .contact-card .section-label {
-    color: var(--pixel-bright);
-  }
-
-  .contact-card .section-label::after {
-    border-color: var(--pixel-bright);
-  }
-
-  .contact-card h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    margin-bottom: 1.25rem;
-    color: var(--cream);
-  }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    text-decoration: none;
-    color: var(--cream);
-    padding: 0.75rem 0;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    transition: color 0.2s;
-  }
-
-  .contact-link:first-of-type { border-top: none; }
-
-  .contact-link:hover { color: var(--pixel-bright); }
-
-  .contact-link .link-label {
-    font-family: 'VT323', monospace;
-    font-size: 12px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    display: block;
-    opacity: 0.6;
-    margin-bottom: 2px;
-  }
-
-  .contact-link .link-value {
-    font-size: 0.875rem;
-  }
-
-  .link-icon {
-    font-size: 1.25rem;
-    opacity: 0.6;
-    flex-shrink: 0;
-  }
-
-  /* DECORATIVE PANEL */
-  .deco-panel {
-    background: var(--rust);
-    color: var(--cream);
-    padding: 1.75rem 2rem;
-    transform: rotate(-0.8deg);
-    box-shadow: 3px 4px 0 rgba(0,0,0,0.12);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 220px;
-  }
-
-  .deco-panel::after {
-    content: '';
-    position: absolute;
-    top: -14px;
-    right: 2rem;
-    width: 60px;
-    height: 26px;
-    background: var(--tape);
-    border: 1px solid rgba(212,160,23,0.4);
-  }
-
-  .deco-panel .deco-text {
-    font-family: 'VT323', monospace;
-    font-size: 13px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    opacity: 0.7;
-    margin-bottom: 0.5rem;
-  }
-
-  .deco-panel .deco-headline {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.35rem;
-    line-height: 1.25;
-    font-style: italic;
-  }
-
-  .deco-panel .skills-list {
-    list-style: none;
-    margin-top: auto;
-    padding-top: 1rem;
-  }
-
-  .deco-panel .skills-list li {
-    font-family: 'VT323', monospace;
-    font-size: 14px;
-    letter-spacing: 0.08em;
-    padding: 3px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.15);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .deco-panel .skills-list li::before {
-    content: '→';
-    opacity: 0.5;
-  }
-
-  /* FOOTER */
-  footer {
-    border-top: 2px solid var(--dark);
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 1.25rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  footer p {
-    font-family: 'VT323', monospace;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    color: var(--sage);
-    text-transform: uppercase;
-  }
-
-  /* DECORATIVE CUTOUT CORNER */
-  .corner-deco {
-    position: absolute;
-    top: 0; right: 0;
-    width: 0; height: 0;
-    border-style: solid;
-    border-width: 0 40px 40px 0;
-    border-color: transparent var(--cream) transparent transparent;
-    z-index: 5;
-  }
-
-  /* ENTRY ANIMATIONS */
-  header, .about-card, .contact-card, .deco-panel {
-    animation: fadeUp 0.5s ease both;
-  }
-
-  .about-card { animation-delay: 0.1s; }
-  .contact-card { animation-delay: 0.2s; }
-  .deco-panel { animation-delay: 0.25s; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(12px) rotate(-0.4deg); }
-    to { opacity: 1; }
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 600px) {
-    .bottom-row { grid-template-columns: 1fr; }
-    .handwritten-note { display: none; }
-    h1 { font-size: 3rem; }
-    .header-widget { display: none; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evan Henke | Software Engineer</title>
+<meta name="description" content="Evan Henke is a software engineer in Minneapolis focused on Java, Spring Boot, payments and legacy modernization.">
+<meta name="theme-color" content="#1c2418">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<header>
-  <div class="header-widget">
-    <span class="widget-title">// STATUS</span>
-    &gt; LOCATION: MPLS, MN_<br>
-    &gt; ROLE: SWE_<br>
-    &gt; STATUS: <span class="blink">ONLINE</span>
-  </div>
-  <span class="site-label">// index.html</span>
-  <h1>Evan<br><em>Henke</em></h1>
-  <div class="subtitle-bar">
-    <span class="tag">&gt; Software Engineer_</span>
-    <span class="location">Minneapolis, MN</span>
-  </div>
-</header>
-
-<hr class="divider">
-
+<div class="announce">Meet Playbook, a book club with a scoreboard <a href="playbook.html">See how it works &rarr;</a></div>
+<header class="nav"><div class="wrap nav-in">
+  <a class="logo" href="index.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 3.8-7.4 8.5-7.4s8.5 2.8 8.5 7.4z"/></svg></i>Evan Henke</a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
+  <ul class="links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="playbook.html">Playbook</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a class="btn lime sm" href="contact.html">Contact</a></li>
+  </ul>
+</div></header>
 <main>
-  <!-- ABOUT -->
-  <section class="about-section">
-    <div class="about-card">
-      <div class="corner-deco"></div>
-      <div class="section-label">About Me</div>
-      <h2>Hello, World.</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
-    </div>
-    <div class="handwritten-note">
-      Building things one commit at a time ✓
-    </div>
-  </section>
 
-  <!-- BOTTOM ROW -->
-  <div class="bottom-row">
+<section class="hero"><div class="wrap">
+  <span class="eyebrow"><b>Software engineer</b> &middot; Minneapolis, MN</span>
+  <h1>Backend engineer.<br>Professional untangler<br>of old code.</h1>
+  <p class="lead">I&rsquo;m a Java and Spring Boot engineer with about ten years of experience. I build payment systems, integrate third-party APIs, and replace legacy systems with modern, monitored, well-tested ones.</p>
+  <div class="cta-row">
+    <a class="btn lime" href="experience.html">See my experience</a>
+    <a class="btn" href="about.html">About me</a>
+  </div>
+</div></section>
 
-    <!-- DECORATIVE SKILLS PANEL -->
-    <section>
-      <div class="deco-panel">
-        <div>
-          <div class="deco-text">Currently</div>
-          <div class="deco-headline">Making the internet work, one line at a time.</div>
-        </div>
-        <ul class="skills-list">
-          <li>Full-Stack Development</li>
-          <li>Minneapolis-based</li>
-          <li>Open to collaboration</li>
-        </ul>
+<section class="rule"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">What I do</span><h2>Ambiguous problem in. <span class="italic">Clean replacement out.</span></h2></div>
+  <div class="rows">
+    <div class="row reveal"><div class="num">01</div><h3>Backend engineering</h3><p>Java, Spring Boot, Spring Data JPA and Hibernate, REST and SOAP services, and messaging with JMS.</p></div>
+    <div class="row reveal"><div class="num">02</div><h3>Legacy modernization</h3><p>Breaking monoliths into services and migrating SOAP and EJB systems to native Spring Boot REST, rolled out safely behind feature flags.</p></div>
+    <div class="row reveal"><div class="num">03</div><h3>Payments and integrations</h3><p>Card payments, mobile wallet tokenization, fraud-risk checks, and bank certification work in PCI-scoped environments.</p></div>
+    <div class="row reveal"><div class="num">04</div><h3>Gateways and observability</h3><p>Azure API Management policies, Kong gateway configuration, and Datadog and Splunk monitoring that catches problems early.</p></div>
+  </div>
+</div></section>
+
+<section class="dark-band"><div class="wrap">
+  <span class="eyebrow" style="color:#fff"><b style="color:var(--ink)">Track record</b></span>
+  <h2 class="reveal">Quality-minded, <span class="italic">production-tested.</span></h2>
+  <div class="stats">
+    <div class="stat reveal"><b>~10</b><span>years of software experience</span></div>
+    <div class="stat reveal"><b>~1M</b><span>members on the payments platform I work on</span></div>
+    <div class="stat reveal"><b class="sm">Tens of millions</b><span>people a year use the scheduling flow I redesigned</span></div>
+  </div>
+</div></section>
+
+<section class="rule"><div class="wrap">
+  <div class="pb-feature reveal">
+    <div>
+      <span class="pb-eyebrow">Personal project</span>
+      <h2 class="pb-slab">Playbook</h2>
+      <p class="pb-tag">Turn the page. Take the lead.</p>
+      <p>A competitive book club that works like a fantasy sports league. Friends join leagues, earn points only for books they finish, and then the app gets out of the way so they can read. I designed, built and run it on my own.</p>
+      <div class="cta-row" style="justify-content:flex-start;margin-top:26px">
+        <a class="btn pb-btn" href="playbook.html">Read the case study</a>
+        <a class="btn pb-btn-o" href="https://playbookreading.com" target="_blank" rel="noopener">playbookreading.com &nearr;</a>
       </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section>
-      <div class="contact-card">
-        <div class="section-label">Get In Touch</div>
-        <h2>Contact</h2>
-        <a class="contact-link" href="https://www.linkedin.com/in/evan-henke-b92526144/" target="_blank" rel="noopener">
-          <span class="link-icon">in</span>
-          <span>
-            <span class="link-label">LinkedIn</span>
-            <span class="link-value">evan-henke</span>
-          </span>
-        </a>
-        <a class="contact-link" href="mailto:evanjhenke@gmail.com">
-          <span class="link-icon">@</span>
-          <span>
-            <span class="link-label">Email</span>
-            <span class="link-value">evanjhenke@gmail.com</span>
-          </span>
-        </a>
-      </div>
-    </section>
+    </div>
+    <div class="pb-mock" role="img" aria-label="Illustrative sample of a Playbook league card">
+  <div class="pb-mock-head"><span class="pb-slab">Sample league</span><span class="pb-pill">Week 6</span></div>
+  <table>
+    <tr><td><span class="pb-rank gold">1</span></td><td>Dana</td><td>5 books</td><td class="n">1,420</td></tr>
+    <tr class="me"><td><span class="pb-rank">2</span></td><td>You</td><td>4 books</td><td class="n">1,310</td></tr>
+    <tr><td><span class="pb-rank">3</span></td><td>Sam</td><td>4 books</td><td class="n">1,190</td></tr>
+  </table>
+  <div class="pb-next"><b>Your next move</b>Finish your current book and you retake 1st.</div>
+  <div class="pb-note">Illustrative sample data</div>
+</div>
 
   </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Recent work</span><h2>Where I&rsquo;ve been <span class="italic">building.</span></h2></div>
+  <div class="grid g2">
+    <a class="card reveal" href="experience.html" style="text-decoration:none"><span class="tag">Dec 2025 &ndash; present</span><h3>Life Time, Inc.</h3><p>Software Engineer, Payments. Migrated a payment account service from a legacy SOAP wrapper to native Spring Boot REST, and built Apple Pay and Google Pay tokenization.</p></a>
+    <a class="card reveal" href="experience.html" style="text-decoration:none"><span class="tag">2016 &ndash; 2025</span><h3>Pearson VUE</h3><p>From quality engineer to full-stack developer on a global exam delivery platform, including a voucher system rewrite and a remote-proctoring service.</p></a>
+  </div>
+</div></section>
+<section><div class="wrap"><div class="cta reveal">
+  <h2>Want to talk shop?</h2>
+  <p>Questions about my work or Playbook, or an idea worth building? I&rsquo;d like to hear it.</p>
+  <a class="btn dark" href="contact.html">Say hello &rarr;</a>
+</div></div></section>
 </main>
-
-<footer>
-  <p>Evan Henke &mdash; Minneapolis, MN</p>
-</footer>
-
+<footer><div class="wrap">
+  <div class="foot">
+    <a class="logo" href="index.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 3.8-7.4 8.5-7.4s8.5 2.8 8.5 7.4z"/></svg></i>Evan Henke</a>
+    <ul><li><a href="about.html">About</a></li><li><a href="experience.html">Experience</a></li><li><a href="playbook.html">Playbook</a></li><li><a href="skills.html">Skills</a></li><li><a href="contact.html">Contact</a></li></ul>
+  </div>
+  <p class="copy">&copy; 2026 Evan Henke. Software engineer, Minneapolis, MN.</p>
+</div></footer>
+<script src="script.js"></script>
 </body>
 </html>

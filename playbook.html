@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbook | Evan Henke</title>
+<meta name="description" content="Playbook is a competitive book club app, a personal project designed, built and run solo by Evan Henke.">
+<meta name="theme-color" content="#1c2418">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="announce">Side project: Playbook, a competitive book club <a href="playbook.html">See how it works &rarr;</a></div>
+<header class="nav"><div class="wrap nav-in">
+  <a class="logo" href="index.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 3.8-7.4 8.5-7.4s8.5 2.8 8.5 7.4z"/></svg></i>Evan Henke</a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
+  <ul class="links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="playbook.html">Playbook</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a class="btn lime sm" href="contact.html">Contact</a></li>
+  </ul>
+</div></header>
+<main>
+
+<div class="pb-hero"><div class="wrap pb-hero-in">
+  <div>
+    <span class="pb-eyebrow">Personal project &middot; Designed, built and run solo</span>
+    <h1 class="pb-slab">Playbook</h1>
+    <p class="pb-tag">Turn the page. Take the lead.</p>
+    <p class="pb-lead">A cross between fantasy sports and a reading app: a competitive book club. Friends join leagues and earn points for the books they finish, and the app stays quick so they can get back to reading.</p>
+    <div class="cta-row" style="justify-content:flex-start;margin-top:28px">
+      <a class="btn pb-btn" href="https://playbookreading.com" target="_blank" rel="noopener">Visit playbookreading.com &nearr;</a>
+    </div>
+    <p class="pb-status">Status: small invite-only beta. Public sign-up is not open yet.</p>
+  </div>
+  <div class="pb-mock" role="img" aria-label="Illustrative sample of a Playbook league card">
+  <div class="pb-mock-head"><span class="pb-slab">Sample league</span><span class="pb-pill">Week 6</span></div>
+  <table>
+    <tr><td><span class="pb-rank gold">1</span></td><td>Dana</td><td>5 books</td><td class="n">1,420</td></tr>
+    <tr class="me"><td><span class="pb-rank">2</span></td><td>You</td><td>4 books</td><td class="n">1,310</td></tr>
+    <tr><td><span class="pb-rank">3</span></td><td>Sam</td><td>4 books</td><td class="n">1,190</td></tr>
+  </table>
+  <div class="pb-next"><b>Your next move</b>Finish your current book and you retake 1st.</div>
+  <div class="pb-note">Illustrative sample data</div>
+</div>
+
+</div></div>
+
+<section><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Why I built it</span><h2>Reading is solitary. <span class="italic">The game around it can be shared.</span></h2></div>
+  <p class="lead reveal">Playbook is judged by one question: does this make someone more likely to pick up a book? The app is the scoreboard, not the destination. If someone closes it and opens their book, it did its job.</p>
+</div></section>
+
+<section class="rule"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Principles</span><h2>Product rules <span class="italic">I hold myself to.</span></h2></div>
+  <div class="grid g2">
+    <div class="card reveal"><h3>Rewards follow reading</h3><p>Points come only from finished books. Partial progress, time in the app and taps earn nothing. A private page bookmark exists for the reader and is never scored.</p></div>
+    <div class="card reveal"><h3>Screens have an end</h3><p>No infinite scroll, no algorithmic feed, no autoplay. Lists are short and finite, and the dashboard answers &ldquo;how am I doing?&rdquo; in seconds.</p></div>
+    <div class="card reveal"><h3>Pride and friends, not guilt</h3><p>Notifications are warm and useful, never shaming. Streaks, if used, are forgiving. Losing should still feel okay.</p></div>
+    <div class="card reveal"><h3>Honest by design</h3><p>No ads, no selling data, no dark patterns. The free experience stays complete, with any premium tier planned as a small, fair upgrade.</p></div>
+  </div>
+</div></section>
+
+<section class="rule"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Product and edge cases</span><h2>The rules that <span class="italic">keep a league fair.</span></h2></div>
+  <div class="rows">
+    <div class="row reveal"><div class="num">01</div><h3>One finish, every league</h3><p>Finishing a book counts in every active league at once, and each league applies its own scoring to the same book. A book scores once per reader in each league, so re-finishing it never double-counts.</p></div>
+    <div class="row reveal"><div class="num">02</div><h3>Rules lock when play starts</h3><p>League dates and scoring mode can&rsquo;t change once a league starts, so nobody can rewrite the rules mid-season. A started league can&rsquo;t be deleted, only handed over.</p></div>
+    <div class="row reveal"><div class="num">03</div><h3>Leaving is scoped</h3><p>When a reader leaves or is removed, their contributions in that league are deleted and their other leagues are untouched. The same scoping applies when a contribution is deleted.</p></div>
+    <div class="row reveal"><div class="num">04</div><h3>Moderation without noise</h3><p>Comments are short, pass a light language filter, and are visible to league members only. Members can report, and the commissioner can hide a comment silently.</p></div>
+    <div class="row reveal"><div class="num">05</div><h3>Designed next: season endings</h3><p>A league should never just disappear. The design has an hourly job that finalizes results and restarts recurring leagues, built to be safe to run late, twice, or after a crash. Results are saved once per league and season, so trophies can&rsquo;t be awarded twice.</p></div>
+  </div>
+</div></section>
+
+<section class="rule"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Design</span><h2>A sports broadcast <span class="italic">that reads like a book.</span></h2></div>
+  <div class="grid g3">
+    <div class="card reveal"><h3>Palette</h3><p>Terracotta, midnight navy and cream, designed for light and dark together. Gold is reserved for rank and trophies, and crimson for true system errors.</p></div>
+    <div class="card reveal"><h3>Accessible</h3><p>Contrast is computed and checked, and color is never the only signal. Gains and losses carry a sign, an icon or a label.</p></div>
+    <div class="card reveal"><h3>Calm and playful</h3><p>A witty announcer voice, a flat dark mode, and small celebrations for finishing a book, then the app gets out of the way.</p></div>
+  </div>
+</div></section>
+
+<section class="rule"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Under the hood</span><h2>How it&rsquo;s <span class="italic">built.</span></h2></div>
+  <div class="chips reveal"><span class="chip">Angular</span><span class="chip">Kotlin</span><span class="chip">Spring Boot</span><span class="chip">Auth0</span><span class="chip">Hardcover API</span></div>
+  <p class="reveal" style="margin-top:22px;max-width:680px">The front end is an Angular app. The backend is a set of Spring Boot services written in Kotlin, covering users, leagues, contributions and books. Auth0 handles authentication, and the Hardcover API supplies book search and metadata.</p>
+</div></section>
+
+<section><div class="wrap"><div class="pb-cta reveal">
+  <h2 class="pb-slab">Take a look.</h2>
+  <p>Playbook is invite-only for now. The marketing site has the full story, and an invite code gets you in.</p>
+  <a class="btn pb-btn" href="https://playbookreading.com" target="_blank" rel="noopener">Visit playbookreading.com &nearr;</a>
+</div></div></section>
+
+</main>
+<footer><div class="wrap">
+  <div class="foot">
+    <a class="logo" href="index.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 3.8-7.4 8.5-7.4s8.5 2.8 8.5 7.4z"/></svg></i>Evan Henke</a>
+    <ul><li><a href="about.html">About</a></li><li><a href="experience.html">Experience</a></li><li><a href="playbook.html">Playbook</a></li><li><a href="skills.html">Skills</a></li><li><a href="contact.html">Contact</a></li></ul>
+  </div>
+  <p class="copy">&copy; 2026 Evan Henke. Software engineer, Minneapolis, MN.</p>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
