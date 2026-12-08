@@ -188,3 +188,4 @@ footer a{text-decoration:none;color:#fff}footer a:hover{color:var(--lime)}
 @media(max-width:860px){.pb-feature,.pb-hero-in{grid-template-columns:1fr;gap:32px}.pb-feature{padding:32px 24px}}
 .logo i svg{width:19px;height:19px;fill:currentColor;display:block}
 .hero h1{font-size:clamp(40px,6.6vw,80px)}
+.contact-card .val{font-size:21px;overflow-wrap:normal}
